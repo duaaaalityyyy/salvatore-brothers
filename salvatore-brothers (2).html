@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Salvatore Brothers — Chicago Unit</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --crimson: #8B1A1A;
+    --crimson-light: #C0392B;
+    --crimson-glow: #E74C3C;
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --charcoal: #0D0D0D;
+    --surface: #111111;
+    --surface2: #181818;
+    --surface3: #222222;
+    --muted: #444444;
+    --text-muted: #888888;
+    --text-dim: #AAAAAA;
+    --white: #F5F0E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--charcoal);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NOISE TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  #navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    padding: 0 2rem;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(10,10,10,0.92);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+  }
+
+  #navbar.scrolled {
+    height: 56px;
+    border-bottom-color: rgba(201,168,76,0.3);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { transform: scaleX(1); }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 6rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 100%, rgba(139,26,26,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 50% 50%, rgba(201,168,76,0.04) 0%, transparent 60%),
+      linear-gradient(to bottom, #0a0a0a 0%, #111111 40%, #0d0a0a 100%);
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 80%);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-eyebrow::before,
+  .hero-eyebrow::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.5;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .hero-title span {
+    display: block;
+  }
+
+  .hero-title .line1 {
+    color: var(--white);
+  }
+
+  .hero-title .line2 {
+    color: var(--crimson-light);
+    text-shadow: 0 0 60px rgba(192,57,43,0.4);
+  }
+
+  .hero-subtitle {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    position: relative;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 1rem 2.5rem;
+    background: var(--crimson);
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: 1px solid var(--crimson-light);
+    position: relative;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    overflow: hidden;
+  }
+
+  .hero-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--crimson-glow);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .hero-cta:hover::before { transform: translateX(0); }
+  .hero-cta:hover { box-shadow: 0 0 30px rgba(231,76,60,0.4); }
+  .hero-cta span { position: relative; z-index: 1; }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    color: var(--text-muted);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, transparent, var(--gold));
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-divider .line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+  }
+
+  .section-tag {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding: 4px 16px;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+
+  /* ABOUT */
+  #about {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .about-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-heading .accent { color: var(--crimson-light); }
+
+  .about-body {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .stat-box {
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 1rem;
+    text-align: center;
+    background: rgba(201,168,76,0.03);
+    transition: all 0.3s;
+  }
+
+  .stat-box:hover {
+    border-color: rgba(201,168,76,0.5);
+    background: rgba(201,168,76,0.06);
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--gold);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .about-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-emblem-wrap {
+    position: relative;
+    width: 280px;
+    height: 280px;
+  }
+
+  .about-emblem-wrap::before {
+    content: '';
+    position: absolute;
+    inset: -20px;
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 50%;
+    animation: rotateSlow 20s linear infinite;
+  }
+
+  .about-emblem-wrap::after {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    border: 1px dashed rgba(139,26,26,0.15);
+    border-radius: 50%;
+    animation: rotateSlow 30s linear infinite reverse;
+  }
+
+  @keyframes rotateSlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* RANKS */
+  #ranks {
+    padding: 6rem 2rem;
+    background: linear-gradient(to bottom, var(--charcoal), var(--surface), var(--charcoal));
+    position: relative;
+    overflow: hidden;
+  }
+
+  #ranks::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(139,26,26,0.5), transparent);
+  }
+
+  .ranks-inner { max-width: 1100px; margin: 0 auto; }
+
+  .ranks-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .ranks-sub {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 4rem;
+  }
+
+  .tier {
+    margin-bottom: 2.5rem;
+    position: relative;
+  }
+
+  .tier::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--tier-color, var(--gold)), transparent);
+    opacity: 0.5;
+  }
+
+  .tier-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+
+  .tier-badge {
+    font-size: 0.55rem;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border: 1px solid var(--tier-color, var(--gold));
+    color: var(--tier-color, var(--gold));
+  }
+
+  .tier-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .tier-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-left: 1.5rem;
+  }
+
+  .rank-card {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: 1rem 1.5rem;
+    min-width: 160px;
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .rank-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--tier-color, var(--gold));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+    transform-origin: left;
+  }
+
+  .rank-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at top, rgba(255,255,255,0.02) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .rank-card:hover {
+    border-color: var(--tier-color, var(--gold));
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+
+  .rank-card:hover::before { transform: scaleX(1); }
+  .rank-card:hover::after { opacity: 1; }
+
+  .rank-name {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+
+  .rank-num {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* Tier colors */
+  .tier-top { --tier-color: #C9A84C; }
+  .tier-high { --tier-color: #C0392B; }
+  .tier-mid { --tier-color: #2980B9; }
+  .tier-field { --tier-color: #27AE60; }
+  .tier-entry { --tier-color: #7F8C8D; }
+
+  /* FOOTER */
+  footer {
+    padding: 4rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    color: var(--text-muted);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  footer .footer-tagline {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+  }
+
+  footer .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  footer .footer-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  footer .footer-links a:hover { color: var(--gold); }
+
+  footer .footer-copy {
+    font-size: 0.6rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .about-visual { order: -1; }
+    .about-emblem-wrap { width: 200px; height: 200px; }
+    .tier-cards { flex-direction: column; }
+    .rank-card { min-width: auto; }
+  }
+
+  /* ENTRANCE ANIMATIONS */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* CITY SILHOUETTE */
+  .city-silhouette {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    opacity: 0.07;
+    pointer-events: none;
+  }
+
+  /* LAWS & COMMENDS placeholder sections */
+  #laws, #commends {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .placeholder-text {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    line-height: 1.8;
+    max-width: 600px;
+    margin: 0 auto;
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 3rem;
+    background: var(--surface2);
+  }
+
+  .placeholder-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <!-- SVG Logo: Salvatore Brothers Emblem -->
+    <svg width="38" height="38" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer ring -->
+      <circle cx="60" cy="60" r="57" stroke="#C9A84C" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="52" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <!-- Hat brim -->
+      <ellipse cx="60" cy="55" rx="28" ry="5" fill="#C9A84C"/>
+      <!-- Hat crown -->
+      <path d="M38 55 Q40 32 60 30 Q80 32 82 55 Z" fill="#C9A84C"/>
+      <!-- Hat band -->
+      <rect x="40" y="52" width="40" height="5" fill="#8B6914"/>
+      <!-- Left rifle -->
+      <line x1="20" y1="75" x2="55" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="12" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(-50 18 74)"/>
+      <!-- Right rifle -->
+      <line x1="100" y1="75" x2="65" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="96" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(50 102 74)"/>
+      <!-- City skyline -->
+      <path d="M25 95 L25 85 L30 85 L30 80 L35 80 L35 85 L40 85 L40 78 L44 78 L44 75 L48 75 L48 82 L52 82 L52 88 L56 88 L56 85 L64 85 L64 88 L68 88 L68 82 L72 82 L72 75 L76 75 L76 78 L80 78 L80 85 L85 85 L85 80 L90 80 L90 85 L95 85 L95 95 Z" fill="#C9A84C" opacity="0.9"/>
+    </svg>
+    <div class="nav-logo-text">Salvatore<br/>Brothers</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#ranks">Ranks</a></li>
+    <li><a href="#laws">Laws</a></li>
+    <li><a href="#commends">Commends</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <!-- City silhouette -->
+  <svg class="city-silhouette" viewBox="0 0 1400 120" preserveAspectRatio="none" fill="white">
+    <path d="M0,120 L0,80 L40,80 L40,60 L60,60 L60,50 L80,50 L80,40 L100,40 L100,55 L120,55 L120,70 L140,70 L140,45 L150,45 L150,30 L165,30 L165,45 L180,45 L180,35 L200,35 L200,25 L210,25 L210,35 L230,35 L230,50 L250,50 L250,35 L265,35 L265,20 L275,20 L275,10 L285,10 L285,20 L295,20 L295,35 L310,35 L310,55 L330,55 L330,40 L350,40 L350,30 L365,30 L365,42 L380,42 L380,55 L400,55 L400,45 L420,45 L420,38 L430,38 L430,28 L445,28 L445,38 L460,38 L460,50 L480,50 L480,62 L500,62 L500,50 L520,50 L520,40 L535,40 L535,28 L545,28 L545,18 L555,18 L555,28 L565,28 L565,40 L580,40 L580,55 L600,55 L600,70 L620,70 L620,55 L640,55 L640,45 L655,45 L655,35 L665,35 L665,22 L678,22 L678,35 L690,35 L690,50 L710,50 L710,65 L730,65 L730,50 L750,50 L750,42 L762,42 L762,32 L772,32 L772,22 L782,22 L782,32 L795,32 L795,45 L810,45 L810,58 L830,58 L830,45 L845,45 L845,35 L860,35 L860,48 L875,48 L875,60 L900,60 L900,72 L920,72 L920,60 L940,60 L940,50 L955,50 L955,40 L968,40 L968,30 L980,30 L980,40 L995,40 L995,55 L1010,55 L1010,68 L1030,68 L1030,55 L1050,55 L1050,45 L1065,45 L1065,55 L1080,55 L1080,65 L1100,65 L1100,50 L1120,50 L1120,40 L1135,40 L1135,30 L1148,30 L1148,40 L1165,40 L1165,55 L1180,55 L1180,65 L1200,65 L1200,75 L1220,75 L1220,65 L1240,65 L1240,55 L1260,55 L1260,70 L1280,70 L1280,80 L1300,80 L1300,70 L1320,70 L1320,60 L1340,60 L1340,75 L1360,75 L1360,85 L1400,85 L1400,120 Z"/>
+  </svg>
+
+  <!-- HERO LOGO -->
+  <div style="position:relative; margin-bottom: 2.5rem; animation: fadeIn 1s ease both;">
+    <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 0 20px rgba(201,168,76,0.3));">
+      <circle cx="60" cy="60" r="57" stroke="#C9A84C" stroke-width="2.5"/>
+      <circle cx="60" cy="60" r="52" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="4 3"/>
+      <ellipse cx="60" cy="55" rx="28" ry="5" fill="#C9A84C"/>
+      <path d="M38 55 Q40 32 60 30 Q80 32 82 55 Z" fill="#C9A84C"/>
+      <rect x="40" y="52" width="40" height="5" fill="#8B6914"/>
+      <line x1="20" y1="75" x2="55" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="12" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(-50 18 74)"/>
+      <line x1="100" y1="75" x2="65" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+      <rect x="96" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(50 102 74)"/>
+      <path d="M25 95 L25 85 L30 85 L30 80 L35 80 L35 85 L40 85 L40 78 L44 78 L44 75 L48 75 L48 82 L52 82 L52 88 L56 88 L56 85 L64 85 L64 88 L68 88 L68 82 L72 82 L72 75 L76 75 L76 78 L80 78 L80 85 L85 85 L85 80 L90 80 L90 85 L95 85 L95 95 Z" fill="#C9A84C" opacity="0.9"/>
+    </svg>
+  </div>
+
+  <p class="hero-eyebrow" style="position:relative; animation: fadeIn 1s 0.2s ease both; opacity:0;">
+    Est. Chicago, Illinois
+  </p>
+
+  <h1 class="hero-title" style="position:relative; animation: fadeIn 1s 0.4s ease both; opacity:0;">
+    <span class="line1">Salvatore</span>
+    <span class="line2">Brothers</span>
+  </h1>
+
+  <p class="hero-subtitle" style="position:relative; animation: fadeIn 1s 0.6s ease both; opacity:0;">
+    Chicago Unit — Organized. Disciplined. Dominant.
+  </p>
+
+  <a href="https://discord.gg/BPYUbxYNcf" class="hero-cta" style="position:relative; animation: fadeIn 1s 0.8s ease both; opacity:0;">
+    <span>⟶ Join the Discord</span>
+  </a>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="fade-up">
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="section-tag">About Us</div>
+        <div class="line"></div>
+      </div>
+      <h2 class="about-heading">
+        Power Built on<br/><span class="accent">Discipline.</span>
+      </h2>
+      <p class="about-body">
+        The Salvatore Brothers are a premier organized unit operating out of the fictionalized streets of Chicago. We are not a gang — we are a syndicate. Built on trust, forged through discipline, and defined by loyalty above all else.
+      </p>
+      <p class="about-body">
+        Our operations span every district of the Windy City. From the north side warehouses to the south side rackets, we command respect through presence, not noise. Our members are vetted, our ranks are earned, and our code is absolute.
+      </p>
+      <p class="about-body">
+        If you seek a place where merit is rewarded and weakness is left at the door — you've found your home.
+      </p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Chicago Unit</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">14</span>
+          <span class="stat-label">Rank Tiers</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Loyalty</span>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual fade-up">
+      <div class="about-emblem-wrap">
+        <svg width="280" height="280" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:relative;z-index:1; filter: drop-shadow(0 0 30px rgba(201,168,76,0.2));">
+          <circle cx="60" cy="60" r="57" stroke="#C9A84C" stroke-width="2.5"/>
+          <circle cx="60" cy="60" r="52" stroke="#C9A84C" stroke-width="0.8" stroke-dasharray="4 3"/>
+          <ellipse cx="60" cy="55" rx="28" ry="5" fill="#C9A84C"/>
+          <path d="M38 55 Q40 32 60 30 Q80 32 82 55 Z" fill="#C9A84C"/>
+          <rect x="40" y="52" width="40" height="5" fill="#8B6914"/>
+          <line x1="20" y1="75" x2="55" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="12" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(-50 18 74)"/>
+          <line x1="100" y1="75" x2="65" y2="45" stroke="#C9A84C" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="96" y="72" width="12" height="4" rx="1" fill="#C9A84C" transform="rotate(50 102 74)"/>
+          <path d="M25 95 L25 85 L30 85 L30 80 L35 80 L35 85 L40 85 L40 78 L44 78 L44 75 L48 75 L48 82 L52 82 L52 88 L56 88 L56 85 L64 85 L64 88 L68 88 L68 82 L72 82 L72 75 L76 75 L76 78 L80 78 L80 85 L85 85 L85 80 L90 80 L90 85 L95 85 L95 95 Z" fill="#C9A84C" opacity="0.9"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RANKS -->
+<section id="ranks">
+  <div class="ranks-inner">
+    <div class="fade-up">
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="section-tag">Chain of Command</div>
+        <div class="line"></div>
+      </div>
+      <h2 class="ranks-heading">The Hierarchy</h2>
+      <p class="ranks-sub">Every rank is earned. Every position demands respect.</p>
+    </div>
+
+    <!-- TIER 1: Top Leadership -->
+    <div class="tier tier-top fade-up">
+      <div class="tier-header">
+        <div class="tier-badge">I</div>
+        <span class="tier-label">Top Leadership</span>
+      </div>
+      <div class="tier-cards">
+        <div class="rank-card">
+          <div class="rank-name">Chairman</div>
+          <div class="rank-num">RANK-01</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Commander</div>
+          <div class="rank-num">RANK-02</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Vice Commander</div>
+          <div class="rank-num">RANK-03</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 2: High Command -->
+    <div class="tier tier-high fade-up">
+      <div class="tier-header">
+        <div class="tier-badge">II</div>
+        <span class="tier-label">High Command</span>
+      </div>
+      <div class="tier-cards">
+        <div class="rank-card">
+          <div class="rank-name">Deputy Commander</div>
+          <div class="rank-num">RANK-04</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Operations Director</div>
+          <div class="rank-num">RANK-05</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 3: Mid Command -->
+    <div class="tier tier-mid fade-up">
+      <div class="tier-header">
+        <div class="tier-badge">III</div>
+        <span class="tier-label">Mid Command</span>
+      </div>
+      <div class="tier-cards">
+        <div class="rank-card">
+          <div class="rank-name">Captain</div>
+          <div class="rank-num">RANK-06</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Advisor</div>
+          <div class="rank-num">RANK-07</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Lieutenant</div>
+          <div class="rank-num">RANK-08</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 4: Field Operatives -->
+    <div class="tier tier-field fade-up">
+      <div class="tier-header">
+        <div class="tier-badge">IV</div>
+        <span class="tier-label">Field Operatives</span>
+      </div>
+      <div class="tier-cards">
+        <div class="rank-card">
+          <div class="rank-name">Enforcer</div>
+          <div class="rank-num">RANK-09</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Senior Operative</div>
+          <div class="rank-num">RANK-10</div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-name">Soldier</div>
+          <div class="rank-num">RANK-11</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TIER 5: Entry Level -->
+    <div class="tier tier-entry fade-up">
+      <div class="tier-header">
+        <div class="tier-badge">V</div>
+        <span class="tier-label">Entry Level</span>
+      </div>
+      <div class="tier-cards">
+        <div class="rank-card">
+          <div class="rank-name">Associate</div>
+          <div class="rank-num">RANK-12</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LAWS -->
+<section id="laws" style="padding: 6rem 2rem; background: linear-gradient(to bottom, var(--charcoal), var(--surface), var(--charcoal)); position:relative;">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div class="fade-up">
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="section-tag">Our Code of Silence</div>
+        <div class="line"></div>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; text-align:center; margin-bottom:0.5rem;">The Laws</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:0.8rem; letter-spacing:0.1em; margin-bottom:3rem;">Ratified by the bosses of all affiliated organizations. These rules are absolute.</p>
+    </div>
+
+    <!-- OMERTA PREAMBLE -->
+    <div class="fade-up" style="border-left:2px solid var(--gold); padding:1.5rem 2rem; margin-bottom:2.5rem; background:rgba(201,168,76,0.03);">
+      <div style="font-size:0.6rem; font-weight:700; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold); margin-bottom:0.75rem;">OMERTA — THE CODE OF SILENCE</div>
+      <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.8; font-style:italic;">An individual is obligated to avoid interfering with another individual's business, and should refrain from colluding with peace officers or authoritative figures of power under any circumstances. Even if someone is convicted of a crime he has not committed, he is meant to serve the sentence without giving the authorities any information that would tie this <strong style="color:var(--white);">Thing of Ours</strong>. Breaking this Code of Silence is punishable by death — <strong style="color:var(--crimson-light);">no exceptions.</strong></p>
+    </div>
+
+    <!-- SECTION: WHACKING RULES -->
+    <div class="fade-up" style="display:flex; align-items:center; gap:1rem; margin:3rem 0 1.5rem;">
+      <div style="width:30px; height:1px; background:var(--crimson-light);"></div>
+      <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.4em; text-transform:uppercase; color:var(--crimson-light);">Whacking Rules</span>
+      <div style="flex:1; height:1px; background:rgba(192,57,43,0.2);"></div>
+    </div>
+
+    <div class="laws-grid fade-up">
+      <div class="law-item">
+        <div class="law-num">01</div>
+        <div class="law-content"><strong>Valid Game Locations.</strong> Whacking shall only be valid at genre related games — social clubs, bars, night clubs, residences, and other genre-appropriate environments. Military, medieval, and front page games such as D-Day or Game of Thrones Battlegrounds are not considered valid.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">02</div>
+        <div class="law-content"><strong>Realistic Weapons Only.</strong> Whacks must be performed with realistic weapons. Valid: switch blades, knives, guns, car bombs, "The Linked Sword" and katana variants. Invalid: Rayguns, Railguns, Laser Rifles.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">03</div>
+        <div class="law-content"><strong>No Godding.</strong> All shooters cannot be given invincibility whilst performing the act. The target's name must be unhidden to confirm legitimacy. Shooters may hide their own names to conceal identity.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">04</div>
+        <div class="law-content"><strong>Main Account Required.</strong> All whacks must be conducted on the main account of the shooter. Alternative accounts nullify the whack outright. "Alt-Whacks" are <em>prohibited</em>.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">05</div>
+        <div class="law-content"><strong>Game Validity via Description.</strong> A game must display <em>"Whacks Invalid (invaLid)"</em> in its description to nullify all whacks performed within it.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">06</div>
+        <div class="law-content"><strong>No Administrative Abuse.</strong> Commands such as :kill, :teleport, :smite are prohibited. Admin power is limited to audio changes, arranging weapons, and naming players. Kill commands or manipulation are strictly <em>prohibited</em>.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">07</div>
+        <div class="law-content"><strong>Default Roblox Health Bar.</strong> All whacks must display the default health bar, username on the leaderboard, and killer's weapon. Health must show "0 HP" and the avatar must break apart — not ragdoll. R6 avatar preset is required.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">08</div>
+        <div class="law-content"><strong>No Exploiting.</strong> The use of exploits to conduct whacks will always be considered invalid. Exploiting is an unfair advantage and against Roblox Terms of Service.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">09</div>
+        <div class="law-content"><strong>No Reuploads.</strong> Reuploading or reposting invalidated whacks is prohibited indefinitely. Once a whack is taken down, it cannot be reused in any form.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">10</div>
+        <div class="law-content"><strong>Display Names Are Irrelevant.</strong> Display names will never affect whacking. The username of an individual is always prioritized over the display name.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">11</div>
+        <div class="law-content"><strong>Unlisted/Private Videos.</strong> Whack videos that are Unlisted or Privatized are not automatically invalid. If the video has not been deleted from YouTube it remains valid. It may only be invalid if the rules of whacking were not upheld.</div>
+      </div>
+      <div class="law-item">
+        <div class="law-num">12</div>
+        <div class="law-content"><strong>Random Whacking Does Not Exist.</strong> "Random whacking" is a subjective claim with no recognized rule. If someone goes out of their way to whack you, there is a reason — whether you consider it good or not. This is simply common sense.</div>
+      </div>
+    </div>
+
+    <!-- SECTION: INTER-ORG CONDUCT -->
+    <div class="fade-up" style="display:flex; align-items:center; gap:1rem; margin:3rem 0 1.5rem;">
+      <div style="width:30px; height:1px; background:#2980B9;"></div>
+      <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.4em; text-transform:uppercase; color:#2980B9;">Inter-Organization Conduct</span>
+      <div style="flex:1; height:1px; background:rgba(41,128,185,0.2);"></div>
+    </div>
+
+    <div class="laws-grid fade-up">
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">01</div>
+        <div class="law-content"><strong>No Direct Affiliation with Authorities.</strong> Conversations with Police or any government entity are prohibited, except when used to corrupt or manipulate government resources in the interest of this pact's criminal enterprises.</div>
+      </div>
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">02</div>
+        <div class="law-content"><strong>Authorized Whacking Only.</strong> Whacking another organization's member without proper clearance from the boss is prohibited. Punishment will vary depending on severity.</div>
+      </div>
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">03</div>
+        <div class="law-content"><strong>Neutral Meetings.</strong> Conferences, Appointments, Peace Talks, and Sitdowns shall be treated as neutral ground and handled with the utmost respect at all times.</div>
+      </div>
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">04</div>
+        <div class="law-content"><strong>Truthful Conduct.</strong> A man of multiple tongues cannot be trusted. Failure to provide the necessary respect while conducting business will result in suspension, as determined by the organization's boss.</div>
+      </div>
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">05</div>
+        <div class="law-content"><strong>No Appropriating Others' Money.</strong> Money belonging to another family or organization cannot be appropriated. Failure to abide will be reprimanded depending on the circumstances.</div>
+      </div>
+      <div class="law-item" style="border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">06</div>
+        <div class="law-content"><strong>Outsiders Are Limited.</strong> Outsiders of this community are prohibited from participating in business with our organizations. This is handled case-by-case. Non-affiliated members do not hold the same luxuries as fully fledged members.</div>
+      </div>
+      <div class="law-item" style="grid-column:1/-1; border-top-color:rgba(41,128,185,0.15);" onmouseover="this.style.borderTopColor='#2980B9'" onmouseout="this.style.borderTopColor='rgba(41,128,185,0.15)'">
+        <div class="law-num" style="color:#2980B9;">07</div>
+        <div class="law-content"><strong>Trusted Members Protocol.</strong> Trusted members of any Organization/Creed/Federation affiliated with this document shall not be permitted to whack their equals within Our Code of Silence. Organization Leaders are expected to keep their trusted members in their respective lanes. <em style="color:var(--text-muted);">(This conduct will not be upheld whilst the flags of war wage between two organizations.)</em></div>
+      </div>
+    </div>
+
+    <!-- BEING MADE -->
+    <div class="fade-up" style="display:flex; align-items:center; gap:1rem; margin:3rem 0 1.5rem;">
+      <div style="width:30px; height:1px; background:#27AE60;"></div>
+      <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.4em; text-transform:uppercase; color:#27AE60;">Being Made</span>
+      <div style="flex:1; height:1px; background:rgba(39,174,96,0.2);"></div>
+    </div>
+    <div class="fade-up" style="border-left:2px solid #27AE60; padding:1.5rem 2rem; margin-bottom:1.5rem; background:rgba(39,174,96,0.03);">
+      <p style="color:var(--text-dim); font-size:0.9rem; line-height:1.8; font-style:italic;">Inside your family, being <strong style="color:var(--white);">"Made"</strong> is the highest honor one may obtain. Associates are handpicked and vouched in by numerous insiders, with a minimum requirement of three months prior to being considered. Once fully inducted, they are deemed <strong style="color:var(--white);">untouchable</strong> inside your family and shall refrain from publicly disrespecting one another. All "Made Men" may say what they wish to an associate unless the boss says otherwise.</p>
+    </div>
+
+    <!-- SIGNATORIES -->
+    <div class="fade-up" style="display:flex; align-items:center; gap:1rem; margin:3rem 0 1.5rem;">
+      <div style="width:30px; height:1px; background:var(--gold);"></div>
+      <span style="font-size:0.65rem; font-weight:700; letter-spacing:0.4em; text-transform:uppercase; color:var(--gold);">Ratified Signatories</span>
+      <div style="flex:1; height:1px; background:rgba(201,168,76,0.2);"></div>
+    </div>
+    <div class="fade-up" style="background:var(--surface2); border:1px solid rgba(201,168,76,0.15); padding:2rem 2.5rem;">
+      <p style="color:var(--text-muted); font-size:0.75rem; line-height:1.7; margin-bottom:1.5rem; font-style:italic;">This document is ratified by the following bosses that have agreed to its guidelines towards whacking and overall etiquette of our community.</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(260px,1fr)); gap:0.5rem 2rem;">
+        <div class="signatory">Philip Leonetti <span>— The Conference Moderation</span></div>
+        <div class="signatory">Nicky Scarfo <span>— The South Philly Mob</span></div>
+        <div class="signatory">Sebastian LaRocca <span>— Pittsburgh Connection</span></div>
+        <div class="signatory">Dmitro Yashin <span>— Tambovskaya Bratva</span></div>
+        <div class="signatory">Bunta Watanabe <span>— Enomoto-ikka</span></div>
+        <div class="signatory">Edward Sciadra <span>— The Pittston Organization</span></div>
+        <div class="signatory">Eugene Bulgari <span>— South Jersey Faction</span></div>
+        <div class="signatory">Philip Leonetti <span>— Philadelphia Faction</span></div>
+        <div class="signatory">Joseph Pecora <span>— West Virginia Faction</span></div>
+        <div class="signatory">Lenny Strollo <span>— Youngstown, Ohio Faction</span></div>
+        <div class="signatory">John Bazzano <span>— The Monongahela Faction</span></div>
+        <div class="signatory">Antonio Ripepi <span>— Western Pennsylvania</span></div>
+        <div class="signatory">Angelo Guimento <span>— Luzerne</span></div>
+        <div class="signatory">Albert Scalleat <span>— Hazelton</span></div>
+        <div class="signatory">Anthony Guarnieri <span>— Binghamton</span></div>
+        <div class="signatory">Ivan Barkashov <span>— Brayton Grupp</span></div>
+        <div class="signatory">Vektrus Drakos <span>— Bilyaivka Brigada</span></div>
+        <div class="signatory">Kenjiro Shimano <span>— Shimano-ka</span></div>
+        <div class="signatory">Tatsuda Yamamoto <span>— Kudo-kai</span></div>
+        <div class="signatory">Takeo Musashi <span>— Goda-kai</span></div>
+        <div class="signatory">Kakihara Hatoyama <span>— Hamazaki-gumi</span></div>
+        <div class="signatory">Naota Murakami <span>— Nishikiyama-gumi</span></div>
+        <div class="signatory">Kuro Kazama <span>— Kazama-gumi</span></div>
+        <div class="signatory">Paul Gattani <span>— The Cuban Connection</span></div>
+        <div class="signatory">Hector Lavoe <span>— The Norte de Valle Crew</span></div>
+        <div class="signatory">Luigi Salvatore <span>— The Little Havana Crew</span></div>
+        <div class="signatory">Dominic Brucceleri <span>— The Longbeach Connection</span></div>
+        <div class="signatory">Valerio Brucceleri <span>— Rosemead Combination</span></div>
+        <div class="signatory">Gianni Rizzitello <span>— Lakewood Faction</span></div>
+      </div>
+    </div>
+
+    <!-- NOTE -->
+    <div class="fade-up" style="margin-top:2rem; padding:1.5rem 2rem; background:rgba(139,26,26,0.05); border-left:2px solid var(--crimson);">
+      <p style="font-size:0.7rem; font-weight:700; letter-spacing:0.3em; text-transform:uppercase; color:var(--crimson-light); margin-bottom:0.5rem;">Note</p>
+      <p style="color:var(--text-dim); font-size:0.85rem; line-height:1.8;">In a situation where the whack on you is valid, it is highly encouraged you own up to it and do not deny it. If you are not actively leading an organization it is encouraged you cease mob activity on your current account. One whack can always be invalidated — but the more you rack up, the likelihood of you returning to the community decreases significantly.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.laws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.law-item {
+  display: flex;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-top: 2px solid rgba(201,168,76,0.2);
+  transition: all 0.25s ease;
+}
+.law-item:hover {
+  background: var(--surface3);
+  border-top-color: var(--gold);
+  transform: translateY(-2px);
+}
+.law-num {
+  font-family: 'Source Code Pro', monospace;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--gold);
+  opacity: 0.45;
+  min-width: 36px;
+  line-height: 1;
+  padding-top: 2px;
+}
+.law-content {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  line-height: 1.75;
+}
+.law-content strong { color: var(--white); font-weight: 700; }
+.signatory {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.signatory span { color: var(--text-muted); font-size: 0.72rem; }
+@media (max-width: 768px) { .laws-grid { grid-template-columns: 1fr; } }
+</style>
+
+<!-- COMMENDS -->
+<section id="commends" style="padding: 6rem 2rem;">
+  <div style="max-width:1000px; margin:0 auto;">
+    <div class="fade-up">
+      <div class="section-divider">
+        <div class="line"></div>
+        <div class="section-tag">Commends</div>
+        <div class="line"></div>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif; font-size:clamp(2rem,4vw,3rem); font-weight:900; text-align:center; margin-bottom:0.5rem;">Hall of Distinction</h2>
+      <p style="text-align:center; color:var(--text-muted); font-size:0.8rem; letter-spacing:0.1em; margin-bottom:3rem;">Commendations issued by High Command for distinguished service, loyalty, and leadership within the Salvatore Brothers.</p>
+    </div>
+
+    <div class="commends-grid fade-up">
+
+      <div class="commend-card">
+        <div class="commend-medal">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="#C9A84C" stroke-width="0.75" stroke-dasharray="3 2"/>
+            <path d="M18 10 L19.8 15.5 H25.5 L20.9 18.9 L22.7 24.4 L18 21 L13.3 24.4 L15.1 18.9 L10.5 15.5 H16.2 Z" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="commend-info">
+          <div class="commend-name">evilkeem</div>
+          <div class="commend-role">Owner</div>
+        </div>
+        <div class="commend-bar"></div>
+      </div>
+
+      <div class="commend-card">
+        <div class="commend-medal">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#7B91A8" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="#7B91A8" stroke-width="0.75" stroke-dasharray="3 2"/>
+            <path d="M18 10 L19.8 15.5 H25.5 L20.9 18.9 L22.7 24.4 L18 21 L13.3 24.4 L15.1 18.9 L10.5 15.5 H16.2 Z" fill="#7B91A8"/>
+          </svg>
+        </div>
+        <div class="commend-info">
+          <div class="commend-name">dualworthy</div>
+          <div class="commend-role" style="color:#7B91A8;">Developer</div>
+        </div>
+        <div class="commend-bar" style="background:#7B91A8;"></div>
+      </div>
+
+      <div class="commend-card">
+        <div class="commend-medal">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="#C9A84C" stroke-width="0.75" stroke-dasharray="3 2"/>
+            <path d="M18 10 L19.8 15.5 H25.5 L20.9 18.9 L22.7 24.4 L18 21 L13.3 24.4 L15.1 18.9 L10.5 15.5 H16.2 Z" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="commend-info">
+          <div class="commend-name">etarns</div>
+          <div class="commend-role">Owner</div>
+        </div>
+        <div class="commend-bar"></div>
+      </div>
+
+      <div class="commend-card">
+        <div class="commend-medal">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="#C9A84C" stroke-width="0.75" stroke-dasharray="3 2"/>
+            <path d="M18 10 L19.8 15.5 H25.5 L20.9 18.9 L22.7 24.4 L18 21 L13.3 24.4 L15.1 18.9 L10.5 15.5 H16.2 Z" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="commend-info">
+          <div class="commend-name">finnik</div>
+          <div class="commend-role">Owner</div>
+        </div>
+        <div class="commend-bar"></div>
+      </div>
+
+      <div class="commend-card">
+        <div class="commend-medal">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <circle cx="18" cy="18" r="16" stroke="#C9A84C" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="11" stroke="#C9A84C" stroke-width="0.75" stroke-dasharray="3 2"/>
+            <path d="M18 10 L19.8 15.5 H25.5 L20.9 18.9 L22.7 24.4 L18 21 L13.3 24.4 L15.1 18.9 L10.5 15.5 H16.2 Z" fill="#C9A84C"/>
+          </svg>
+        </div>
+        <div class="commend-info">
+          <div class="commend-name">vespalord</div>
+          <div class="commend-role">Owner</div>
+        </div>
+        <div class="commend-bar"></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.commends-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.25rem;
+}
+.commend-card {
+  background: var(--surface2);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 1.75rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+}
+.commend-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(201,168,76,0.3);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+}
+.commend-card:hover .commend-bar { transform: scaleX(1); }
+.commend-medal { filter: drop-shadow(0 0 8px rgba(201,168,76,0.2)); }
+.commend-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+.commend-role {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-top: -4px;
+}
+.commend-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: left;
+}
+</style>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Salvatore Brothers</div>
+  <p class="footer-tagline">Chicago Unit — Power through discipline</p>
+  <ul class="footer-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#ranks">Ranks</a></li>
+    <li><a href="#laws">Laws</a></li>
+    <li><a href="#commends">Commends</a></li>
+    <li><a href="https://discord.gg/BPYUbxYNcf">Discord</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Salvatore Brothers — Chicago Unit. All rights reserved. Roblox fan group — not affiliated with Roblox Corporation.</p>
+</footer>
+
+<style>
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Intersection Observer for fade-up animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 100);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
